@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandeep Makeup Artist | Bridal, Party & HD Makeup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#FDF3EF;
+  --blush-deep:#F7E1D8;
+  --card:#FFFCFA;
+  --rose-gold:#B8836A;
+  --rose-gold-light:#D9AC93;
+  --mauve:#C97B84;
+  --mauve-deep:#A85A66;
+  --ink:#2B2422;
+  --ink-soft:#7A6A64;
+  --line:#E9D2C6;
+  --gold-line:#C9A48B;
+  --shadow: 0 20px 50px -20px rgba(184,131,106,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--blush);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:0.01em;}
+.eyebrow{
+  font-size:0.72rem;
+  letter-spacing:0.32em;
+  text-transform:uppercase;
+  color:var(--mauve-deep);
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;height:1px;
+  background:var(--mauve-deep);
+  display:inline-block;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(217,172,147,0.18), transparent 40%),
+    radial-gradient(circle at 92% 85%, rgba(201,123,132,0.14), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+
+header{
+  position:sticky;top:0;z-index:500;
+  background:rgba(253,243,239,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{height:56px;width:56px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(184,131,106,0.3);}
+.brand-text{line-height:1.05;}
+.brand-text .name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--ink);}
+.brand-text .tag{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mauve-deep);}
+
+nav.links{display:flex;gap:34px;}
+nav.links button{
+  font-size:0.82rem;letter-spacing:0.04em;color:var(--ink-soft);
+  font-weight:500;position:relative;padding:6px 0;
+  transition:color .25s;
+}
+nav.links button::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;
+  background:var(--rose-gold);transition:width .3s ease;
+}
+nav.links button:hover{color:var(--ink);}
+nav.links button:hover::after{width:100%;}
+nav.links button.active{color:var(--mauve-deep);}
+nav.links button.active::after{width:100%;}
+
+.nav-cta{
+  display:flex;align-items:center;gap:14px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 26px;border-radius:30px;
+  font-size:0.78rem;letter-spacing:0.06em;font-weight:600;text-transform:uppercase;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--rose-gold),var(--mauve-deep));
+  color:#fff;box-shadow:var(--shadow);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(168,90,102,0.5);}
+.btn-ghost{
+  border:1px solid var(--rose-gold);color:var(--mauve-deep);
+}
+.btn-ghost:hover{background:var(--blush-deep);}
+
+.burger{display:none;flex-direction:column;gap:5px;padding:8px;}
+.burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;}
+
+main{position:relative;z-index:1;}
+.page{display:none;animation:fadeIn .55s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.hero{
+  padding:74px 0 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.5rem,5vw,3.9rem);
+  line-height:1.05;
+  color:var(--ink);
+  margin:18px 0 22px;
+}
+.hero h1 em{
+  font-style:italic;color:var(--mauve-deep);
+  position:relative;
+}
+.hero p.lede{
+  font-size:1.02rem;color:var(--ink-soft);line-height:1.75;max-width:480px;margin-bottom:32px;
+}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;}
+.hero-stats div{border-left:2px solid var(--rose-gold-light);padding-left:14px;}
+.hero-stats .num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--mauve-deep);font-weight:600;line-height:1;}
+.hero-stats .lbl{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+
+.hero-visual{
+  position:relative;
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-ring{
+  position:absolute;inset:0;
+  border:1.5px solid var(--gold-line);
+  border-radius:50%;
+  animation:rotateSlow 40s linear infinite;
+}
+.hero-ring::before{
+  content:"";position:absolute;top:-4px;right:18%;
+  width:8px;height:8px;border-radius:50%;background:var(--mauve);
+}
+.hero-ring.two{inset:26px;border-color:rgba(184,131,106,0.35);animation-duration:60s;animation-direction:reverse;}
+@keyframes rotateSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hero-logo{
+  width:64%;border-radius:50%;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(168,90,102,0.4);
+  border:6px solid var(--card);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+section.block{padding:80px 0;position:relative;}
+section.block.alt{background:var(--blush-deep);}
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head h2{font-size:clamp(2rem,3.4vw,2.7rem);margin-top:14px;color:var(--ink);}
+.section-head p{color:var(--ink-soft);margin-top:14px;line-height:1.7;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head.center .eyebrow{justify-content:center;}
+.section-head.center .eyebrow::before{display:none;}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:34px 28px;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--rose-gold-light);}
+.card .icon{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blush-deep),var(--card));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;color:var(--mauve-deep);
+  border:1px solid var(--rose-gold-light);
+}
+.card h3{font-size:1.4rem;margin-bottom:10px;}
+.card p{color:var(--ink-soft);font-size:0.92rem;line-height:1.65;}
+.card .price{
+  margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--mauve-deep);font-weight:600;
+}
+
+.price-table{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+}
+.price-row{
+  display:grid;grid-template-columns:1fr auto;gap:20px;
+  padding:24px 34px;border-bottom:1px solid var(--line);
+  align-items:center;
+}
+.price-row:last-child{border-bottom:none;}
+.price-row:hover{background:var(--blush-deep);}
+.price-row .service-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--ink);}
+.price-row .service-sub{font-size:0.78rem;color:var(--ink-soft);margin-top:4px;}
+.price-row .amount{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--mauve-deep);white-space:nowrap;}
+
+.about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;align-items:center;}
+.about-photo{position:relative;}
+.about-photo .frame{
+  border:1px solid var(--gold-line);border-radius:20px;padding:18px;
+}
+.about-photo img{border-radius:14px;}
+.badge-float{
+  position:absolute;bottom:-24px;right:-24px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px 22px;box-shadow:var(--shadow);text-align:center;
+}
+.badge-float .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--mauve-deep);font-weight:600;line-height:1;}
+.badge-float .lbl{font-size:0.65rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+
+.milestones{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:0;}
+.milestones li{
+  display:grid;grid-template-columns:90px 1fr;gap:20px;
+  padding:18px 0;border-top:1px solid var(--line);
+}
+.milestones li:first-child{border-top:none;}
+.milestones .yr{font-family:'Cormorant Garamond',serif;color:var(--mauve-deep);font-weight:600;font-size:1.1rem;}
+.milestones h4{font-size:1.05rem;margin-bottom:4px;}
+.milestones p{color:var(--ink-soft);font-size:0.88rem;line-height:1.6;}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.gallery-tile{
+  aspect-ratio:1/1.15;
+  border-radius:16px;
+  background:linear-gradient(150deg,var(--blush-deep),var(--card));
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;position:relative;overflow:hidden;
+  transition:transform .35s ease;
+}
+.gallery-tile:hover{transform:scale(1.03);}
+.gallery-tile .gicon{color:var(--mauve-deep);}
+.gallery-tile span{font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);}
+.gallery-tile::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 20%, rgba(217,172,147,0.25), transparent 60%);
+}
+
+.testi-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;
+  position:relative;
+}
+.testi-card .quote-mark{
+  font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--rose-gold-light);line-height:1;margin-bottom:6px;
+}
+.testi-card p{color:var(--ink-soft);line-height:1.7;font-size:0.94rem;margin-bottom:20px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose-gold),var(--mauve));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.testi-author .aname{font-weight:600;font-size:0.92rem;}
+.testi-author .aservice{font-size:0.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;}
+.stars{color:var(--mauve-deep);font-size:0.85rem;margin-bottom:10px;letter-spacing:2px;}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.step{position:relative;padding-top:10px;}
+.step .snum{
+  font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--rose-gold-light);font-weight:600;
+}
+.step h4{margin:8px 0 8px;font-size:1.1rem;}
+.step p{font-size:0.85rem;color:var(--ink-soft);line-height:1.6;}
+
+.cta-banner{
+  background:linear-gradient(120deg,var(--mauve-deep),var(--rose-gold));
+  border-radius:24px;padding:56px 50px;
+  display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  color:#fff;position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 20%, rgba(255,255,255,0.18), transparent 55%);
+}
+.cta-banner h3{font-size:2rem;color:#fff;position:relative;}
+.cta-banner p{color:rgba(255,255,255,0.85);margin-top:8px;position:relative;max-width:420px;}
+.cta-banner .btn-primary{background:#fff;color:var(--mauve-deep);box-shadow:none;position:relative;}
+.cta-banner .btn-primary:hover{transform:translateY(-2px);}
+
+.form-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;
+}
+.enquiry-card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:var(--shadow);
+}
+.field{margin-bottom:22px;}
+.field label{
+  display:block;font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:10px;font-weight:600;
+}
+.field input[type=text], .field input[type=tel], .field select{
+  width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--blush);font-family:'Poppins',sans-serif;font-size:0.92rem;color:var(--ink);
+  transition:border-color .25s, box-shadow .25s;
+}
+.field input:focus, .field select:focus{
+  outline:none;border-color:var(--rose-gold);box-shadow:0 0 0 4px rgba(184,131,106,0.15);
+}
+.chip-group{display:flex;gap:10px;flex-wrap:wrap;}
+.chip{
+  padding:11px 18px;border-radius:30px;border:1px solid var(--line);
+  font-size:0.82rem;color:var(--ink-soft);transition:all .25s;
+}
+.chip.selected{
+  background:linear-gradient(135deg,var(--rose-gold),var(--mauve-deep));
+  color:#fff;border-color:transparent;
+}
+.enquiry-note{
+  font-size:0.78rem;color:var(--ink-soft);margin-top:14px;line-height:1.6;
+}
+.side-info{padding-top:8px;}
+.side-info .info-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:flex-start;}
+.side-info .info-row:first-child{border-top:none;}
+.side-info .info-icon{
+  width:42px;height:42px;border-radius:50%;background:var(--blush-deep);
+  display:flex;align-items:center;justify-content:center;color:var(--mauve-deep);flex-shrink:0;
+  border:1px solid var(--rose-gold-light);
+}
+.side-info h4{font-size:1.02rem;margin-bottom:4px;}
+.side-info p{font-size:0.85rem;color:var(--ink-soft);line-height:1.5;}
+
+footer{
+  background:var(--ink);color:#EFE3DD;padding:60px 0 26px;margin-top:40px;position:relative;z-index:1;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand{display:flex;gap:12px;align-items:center;margin-bottom:16px;}
+.footer-brand img{width:48px;height:48px;border-radius:50%;}
+.footer-brand .name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;}
+footer p{color:#C9B8B1;font-size:0.86rem;line-height:1.7;max-width:320px;}
+footer h5{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;color:#EFE3DD;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+footer ul button{color:#C9B8B1;font-size:0.86rem;transition:color .2s;}
+footer ul button:hover{color:var(--rose-gold-light);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:0.76rem;color:#9E8B84;
+}
+
+.floating-btns{
+  position:fixed;right:24px;bottom:26px;z-index:600;
+  display:flex;flex-direction:column;gap:14px;align-items:center;
+}
+.fab{
+  width:58px;height:58px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px -8px rgba(43,36,34,0.4);
+  color:#fff;position:relative;
+}
+.fab.whatsapp{background:#3EBD6E;}
+.fab.call{background:linear-gradient(135deg,var(--rose-gold),var(--mauve-deep));}
+.fab::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid currentColor;opacity:0.5;
+  animation:pulse 2.2s ease-out infinite;
+}
+.fab.whatsapp::before{color:#3EBD6E;}
+.fab.call::before{color:var(--mauve-deep);}
+@keyframes pulse{
+  0%{transform:scale(1);opacity:0.55;}
+  100%{transform:scale(1.7);opacity:0;}
+}
+.fab svg{width:26px;height:26px;position:relative;z-index:1;}
+.fab:hover{transform:translateY(-3px);}
+
+.toast{
+  position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:16px 26px;border-radius:14px;
+  font-size:0.85rem;box-shadow:0 20px 40px -14px rgba(0,0,0,0.4);
+  opacity:0;pointer-events:none;transition:all .35s ease;z-index:700;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:940px){
+  nav.links{display:none;}
+  .burger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{order:-1;max-width:320px;margin:0 auto;}
+  .about-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .form-wrap{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  .grid-3{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .price-row{grid-template-columns:1fr;gap:6px;}
+  .cta-banner{flex-direction:column;text-align:center;align-items:center;}
+  .wrap,.hero-inner{padding-left:20px;padding-right:20px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="logo.png" alt="Mandeep Makeup Artist logo">
+      <div class="brand-text">
+        <div class="name">Mandeep</div>
+        <div class="tag">Makeup Artist</div>
+      </div>
+    </div>
+    <nav class="links" id="navLinks">
+      <button data-page="home" class="active">Home</button>
+      <button data-page="about">About</button>
+      <button data-page="services">Services</button>
+      <button data-page="gallery">Gallery</button>
+      <button data-page="testimonials">Reviews</button>
+      <button data-page="enquiry">Book Now</button>
+      <button data-page="contact">Contact</button>
+    </nav>
+    <div class="nav-cta">
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">From Mandeep &middot; Est. 2023</div>
+        <h1>Makeup that feels<br>like <em>you</em>, only<br>radiant.</h1>
+        <p class="lede">Professional bridal, party &amp; HD makeup artistry &mdash; with 3 years of hands-on experience, a dedicated studio, and home service for the days you'd rather not travel.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Book an Appointment</a>
+          <a class="btn btn-ghost" href="#" onclick="goTo('services');return false;">View Services</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">3+</div><div class="lbl">Years Experience</div></div>
+          <div><div class="num">2</div><div class="lbl">Studio + Home Service</div></div>
+          <div><div class="num">&#8377;1.5K+</div><div class="lbl">Starting Party Look</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ring"></div>
+        <div class="hero-ring two"></div>
+        <div class="hero-logo"><img src="logo.png" alt="Mandeep Makeup Artist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What I Do</div>
+        <h2>Every occasion, one artist you can trust</h2>
+        <p>From an intimate engagement to your big bridal day, each look is built around your face, your outfit and your day &mdash; not a template.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c2-4 5-6 8-6s6 2 8 6c-2 4-5 6-8 6s-6-2-8-6z"/><circle cx="12" cy="12" r="2.4"/></svg>
+          </div>
+          <h3>Party Makeup</h3>
+          <p>Fresh, glowy and long-lasting looks for get-togethers, birthdays and celebrations.</p>
+          <div class="price">&#8377;1,500</div>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.4 5.2L20 9l-4 3.9.9 5.6L12 15.9 7.1 18.5 8 12.9 4 9l5.6-.8L12 3z"/></svg>
+          </div>
+          <h3>Engagement Makeup</h3>
+          <p>Soft, camera-ready glam designed to photograph beautifully all evening long.</p>
+          <div class="price">&#8377;3,000</div>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C9 6 6 9.5 6 13a6 6 0 0012 0c0-3.5-3-7-6-11z"/></svg>
+          </div>
+          <h3>Bridal Makeup</h3>
+          <p>Full bridal artistry that stays flawless from morning rituals to the reception.</p>
+          <div class="price">&#8377;8,000&ndash;&#8377;20,000</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:36px;">
+        <a class="btn btn-ghost" href="#" onclick="goTo('services');return false;">View More Services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo">
+          <div class="frame"><img src="logo.png" alt="Mandeep Makeup Artist"></div>
+          <div class="badge-float"><div class="num">3+</div><div class="lbl">Years<br>Experience</div></div>
+        </div>
+        <div>
+          <div class="eyebrow">The Artist</div>
+          <h2 style="margin-top:14px;">Hi, I'm Mandeep</h2>
+          <p style="color:var(--ink-soft);line-height:1.75;margin-top:16px;max-width:480px;">I've spent the last 3 years turning makeup into a craft &mdash; working professionally on brides, parties and everything in between. Whether you visit my studio or invite me home, the goal stays the same: makeup that looks like your best self, not someone else's face.</p>
+          <div class="hero-ctas" style="margin-top:26px;">
+            <a class="btn btn-primary" href="#" onclick="goTo('about');return false;">My Story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>Studio visit or home service &mdash; your call.</h3>
+          <p>Tell me your event date and I'll help you pick the right look and time slot.</p>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Send an Enquiry</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about">
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">About Mandeep</div>
+        <h1 style="font-size:clamp(2.2rem,4.4vw,3.3rem);">Three years,<br>one honest craft.</h1>
+        <p class="lede">I'm a professional makeup artist working out of my own studio, and travelling for home service when that suits you better. Every face is different &mdash; my job is to know yours.</p>
+      </div>
+      <div class="hero-visual" style="aspect-ratio:1/1.05;">
+        <div class="hero-ring"></div>
+        <div class="hero-logo" style="width:70%;"><img src="logo.png" alt="Mandeep"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">My Journey</div>
+        <h2>How this studio came to be</h2>
+      </div>
+      <ul class="milestones">
+        <li>
+          <div class="yr">Year 1</div>
+          <div><h4>Learning the craft</h4><p>Trained in professional makeup application &mdash; skin prep, HD techniques, bridal-friendly looks &mdash; and started taking on party clients.</p></div>
+        </li>
+        <li>
+          <div class="yr">Year 2</div>
+          <div><h4>Going professional</h4><p>Built a steady base of engagement and bridal clients, refined a signature soft-glam finish, and started offering home service.</p></div>
+        </li>
+        <li>
+          <div class="yr">Year 3</div>
+          <div><h4>Opening the studio</h4><p>Set up a dedicated studio space for makeup sessions and trials, alongside continued home visits for brides and parties.</p></div>
+        </li>
+        <li>
+          <div class="yr">Today</div>
+          <div><h4>3+ years, full-time</h4><p>Working full-time as a professional makeup artist &mdash; bridal, engagement, party and HD makeup &mdash; with both studio and home service.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">How I Work</div>
+        <h2>Studio or home &mdash; both done properly</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-6 9 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1v-9z"/></svg>
+          </div>
+          <h3>Studio Sessions</h3>
+          <p>A quiet, dedicated space with proper lighting and all my kit set up &mdash; ideal for trials, engagements and unhurried bridal sessions.</p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l2-2m0 0l7-7 7 7m-14 0v8a1 1 0 001 1h3m10-9l2 2m-2-2v8a1 1 0 01-1 1h-3m-6 0h6m-6 0v-5h6v5"/></svg>
+          </div>
+          <h3>Home Service</h3>
+          <p>I bring the full studio setup to you &mdash; for brides, families and parties who'd rather get ready in familiar surroundings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>Curious if I'm free on your date?</h3>
+          <p>Send a quick enquiry with your event day and preferred service.</p>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Check Availability</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-services">
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Services &amp; Pricing</div>
+        <h2 style="font-size:clamp(2.2rem,4vw,3rem);">Clear pricing,<br>no surprises.</h2>
+        <p>Every service below includes skin prep and a finish that's built to last through photographs and long celebrations. Bridal pricing varies with look complexity and add-ons.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="price-table">
+        <div class="price-row">
+          <div>
+            <div class="service-name">Party Makeup</div>
+            <div class="service-sub">Fresh glam for get-togethers &amp; celebrations</div>
+          </div>
+          <div class="amount">&#8377;1,500</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="service-name">Engagement Makeup</div>
+            <div class="service-sub">Soft, camera-ready glam for your ring ceremony</div>
+          </div>
+          <div class="amount">&#8377;3,000</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="service-name">Bridal Makeup</div>
+            <div class="service-sub">Full bridal artistry, studio or home</div>
+          </div>
+          <div class="amount">&#8377;8,000&ndash;&#8377;20,000</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="service-name">HD Makeup</div>
+            <div class="service-sub">High-definition, flawless-on-camera finish</div>
+          </div>
+          <div class="amount">&#8377;5,000</div>
+        </div>
+      </div>
+      <p class="enquiry-note" style="margin-top:18px;">Home service is available on all packages above; a small travel add-on may apply depending on distance. Ask when you enquire.</p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">The Process</div>
+        <h2>What happens when you book</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="snum">01</div>
+          <h4>Send an enquiry</h4>
+          <p>Share the service, your name and your event day &mdash; today, this week, or just exploring options.</p>
+        </div>
+        <div class="step">
+          <div class="snum">02</div>
+          <h4>Quick confirmation</h4>
+          <p>I'll reply on WhatsApp or call to confirm the date, look and studio or home service.</p>
+        </div>
+        <div class="step">
+          <div class="snum">03</div>
+          <h4>Skin prep</h4>
+          <p>Every session starts with proper prep so the makeup sits well and lasts the whole event.</p>
+        </div>
+        <div class="step">
+          <div class="snum">04</div>
+          <h4>Final look</h4>
+          <p>Application finished with setting spray and touch-up tips so you're ready for photos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>Ready to lock in your date?</h3>
+          <p>Bridal dates fill up fast &mdash; enquire early to secure your slot.</p>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Book Now</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-gallery">
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Portfolio</div>
+        <h2 style="font-size:clamp(2.2rem,4vw,3rem);">A look for every occasion.</h2>
+        <p>A preview of the styles I work in most &mdash; send an enquiry and I'll share a full portfolio and past client photos on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="gallery-grid">
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C9 6 6 9.5 6 13a6 6 0 0012 0c0-3.5-3-7-6-11z"/></svg>
+          <span>Bridal Look</span>
+        </div>
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.4 5.2L20 9l-4 3.9.9 5.6L12 15.9 7.1 18.5 8 12.9 4 9l5.6-.8L12 3z"/></svg>
+          <span>Engagement Glam</span>
+        </div>
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12c2-4 5-6 8-6s6 2 8 6c-2 4-5 6-8 6s-6-2-8-6z"/><circle cx="12" cy="12" r="2.4"/></svg>
+          <span>Party Makeup</span>
+        </div>
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          <span>HD Finish</span>
+        </div>
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <span>Home Service</span>
+        </div>
+        <div class="gallery-tile">
+          <svg class="gicon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10l9-6 9 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1v-9z"/></svg>
+          <span>Studio Sessions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>Want to see real client photos?</h3>
+          <p>Message me on WhatsApp and I'll send my latest portfolio.</p>
+        </div>
+        <a class="btn btn-primary" id="galleryWaBtn" href="#" target="_blank">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-testimonials">
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Reviews</div>
+        <h2 style="font-size:clamp(2.2rem,4vw,3rem);">Kind words from clients.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p>My bridal makeup stayed perfect from the morning ceremony right through the reception. Mandeep understood exactly the look I wanted.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div><div class="aname">Priya</div><div class="aservice">Bridal Makeup</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p>Booked the home service for my engagement and it was so convenient. Professional, punctual, and the finish photographed beautifully.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">S</div>
+            <div><div class="aname">Simran</div><div class="aservice">Engagement Makeup</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p>Got HD makeup done for a family function &mdash; lasted the entire evening under harsh lighting and still looked fresh in every photo.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div><div class="aname">Ramanpreet</div><div class="aservice">HD Makeup</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h3>Want to be next?</h3>
+          <p>Tell me about your event and I'll take it from there.</p>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Send an Enquiry</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-enquiry">
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Book Now</div>
+        <h2 style="font-size:clamp(2.2rem,4vw,3rem);">Let's plan your look.</h2>
+        <p>Fill in a few details and it'll open a WhatsApp message to me with everything ready to send &mdash; I usually reply within a few hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div class="enquiry-card">
+          <div class="field">
+            <label>Your Name</label>
+            <input type="text" id="fName" placeholder="e.g. Simran Kaur">
+          </div>
+          <div class="field">
+            <label>Service Needed</label>
+            <select id="fService">
+              <option value="">Select a service</option>
+              <option>Party Makeup &mdash; &#8377;1,500</option>
+              <option>Engagement Makeup &mdash; &#8377;3,000</option>
+              <option>Bridal Makeup &mdash; &#8377;8,000&ndash;&#8377;20,000</option>
+              <option>HD Makeup &mdash; &#8377;5,000</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>When do you need it?</label>
+            <div class="chip-group" id="timeChips">
+              <button type="button" class="chip" data-value="Within a day">Within a day</button>
+              <button type="button" class="chip" data-value="Within a week">Within a week</button>
+              <button type="button" class="chip" data-value="Just exploring">Just exploring</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone (optional)</label>
+            <input type="tel" id="fPhone" placeholder="Your WhatsApp number">
+          </div>
+          <a class="btn btn-primary" style="width:100%;padding:15px;" href="#" id="sendEnquiryBtn">Send Enquiry on WhatsApp</a>
+          <p class="enquiry-note">Tapping send opens WhatsApp with your details pre-filled &mdash; nothing is sent until you hit send there.</p>
+        </div>
+
+        <div class="side-info">
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5.5A2.5 2.5 0 015.5 3H8l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v2.5A2.5 2.5 0 0116.5 19 13.5 13.5 0 013 5.5z"/></svg>
+            </div>
+            <div><h4>Call Direct</h4><p>+91 98761 26428 &mdash; reachable during studio hours.</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l2-2m0 0l7-7 7 7m-14 0v8a1 1 0 001 1h3m10-9l2 2m-2-2v8a1 1 0 01-1 1h-3m-6 0h6m-6 0v-5h6v5"/></svg>
+            </div>
+            <div><h4>Studio &amp; Home Service</h4><p>Visit my studio, or I'll bring the full setup to you.</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div><h4>Response Time</h4><p>I reply to enquiries within a few hours, usually sooner.</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            </div>
+            <div><h4>Bridal Dates</h4><p>Bridal season fills quickly &mdash; enquire early to hold your date.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-contact">
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Contact</div>
+        <h2 style="font-size:clamp(2.2rem,4vw,3rem);">Say hello.</h2>
+        <p>Reach out on WhatsApp, call directly, or send an enquiry &mdash; whichever's easiest for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5.5A2.5 2.5 0 015.5 3H8l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v2.5A2.5 2.5 0 0116.5 19 13.5 13.5 0 013 5.5z"/></svg>
+          </div>
+          <h3>Call</h3>
+          <p>+91 98761 26428</p>
+          <div class="hero-ctas" style="margin-top:16px;">
+            <a class="btn btn-ghost" href="tel:+919876126428">Call Now</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-3.8-.9L3 20l1-5a8.4 8.4 0 01-1-4A8.4 8.4 0 0111.9 3a8.5 8.5 0 019.1 8.5z"/></svg>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>+91 98761 26428</p>
+          <div class="hero-ctas" style="margin-top:16px;">
+            <a class="btn btn-ghost" id="contactWaBtn" href="#" target="_blank">Message</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </div>
+          <h3>Studio &amp; Home Service</h3>
+          <p>Visit the studio, or I'll come to you for home service.</p>
+          <div class="hero-ctas" style="margin-top:16px;">
+            <a class="btn btn-ghost" href="#" onclick="goTo('enquiry');return false;">Book a Slot</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" style="margin-top:60px;">
+        <div>
+          <h3>Prefer the quick way?</h3>
+          <p>Fill the enquiry form and I'll get your details on WhatsApp instantly.</p>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="goTo('enquiry');return false;">Go to Enquiry Form</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.png" alt="Mandeep">
+          <div class="name">From Mandeep</div>
+        </div>
+        <p>Professional makeup artist with 3+ years of experience &mdash; bridal, engagement, party and HD makeup, at my studio or at your home.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><button onclick="goTo('about')">About</button></li>
+          <li><button onclick="goTo('services')">Services</button></li>
+          <li><button onclick="goTo('gallery')">Gallery</button></li>
+          <li><button onclick="goTo('testimonials')">Reviews</button></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <ul>
+          <li><button onclick="goTo('enquiry')">Book Now</button></li>
+          <li><button onclick="goTo('contact')">Contact</button></li>
+          <li><a href="tel:+919876126428">+91 98761 26428</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 From Mandeep &mdash; Makeup Artist. All looks, one artist.</span>
+      <span>Studio &amp; Home Service</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-btns">
+  <a class="fab call" href="tel:+919876126428" aria-label="Call Mandeep">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 015.5 3H8l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v2.5A2.5 2.5 0 0116.5 19 13.5 13.5 0 013 5.5z"/></svg>
+  </a>
+  <a class="fab whatsapp" id="floatingWaBtn" href="#" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10.2 9.1 9.8 8 9.6 7.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s1 2.5 1.1 2.6c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2z"/></svg>
+  </a>
+</div>
+
+<div class="toast" id="toast">Sent! I'll get back to you shortly</div>
+
+<script>
+const WA_NUMBER = "919876126428";
+
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll("nav.links button");
+
+function goTo(pageId){
+  pages.forEach(function(p){ p.classList.toggle("active", p.id === "page-"+pageId); });
+  navButtons.forEach(function(b){ b.classList.toggle("active", b.dataset.page === pageId); });
+  window.scrollTo({top:0, behavior:"smooth"});
+  navLinksEl.style.display = "";
+}
+navButtons.forEach(function(btn){ btn.addEventListener("click", function(){ goTo(btn.dataset.page); }); });
+
+var burger = document.getElementById("burgerBtn");
+var navLinksEl = document.getElementById("navLinks");
+burger.addEventListener("click", function(){
+  var open = navLinksEl.style.display === "flex";
+  if(open){
+    navLinksEl.style.display = "none";
+  } else {
+    navLinksEl.style.display = "flex";
+    navLinksEl.style.flexDirection = "column";
+    navLinksEl.style.position = "absolute";
+    navLinksEl.style.top = "78px";
+    navLinksEl.style.left = "0";
+    navLinksEl.style.right = "0";
+    navLinksEl.style.background = "var(--card)";
+    navLinksEl.style.padding = "20px 32px";
+    navLinksEl.style.borderBottom = "1px solid var(--line)";
+    navLinksEl.style.gap = "18px";
+  }
+});
+
+document.getElementById("floatingWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi Mandeep! I'd like to know more about your makeup services.");
+document.getElementById("contactWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi Mandeep! I'd like to know more about your makeup services.");
+document.getElementById("galleryWaBtn").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi Mandeep! Could you share your portfolio / past client photos?");
+
+var selectedTime = "";
+document.querySelectorAll("#timeChips .chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll("#timeChips .chip").forEach(function(c){ c.classList.remove("selected"); });
+    chip.classList.add("selected");
+    selectedTime = chip.dataset.value;
+  });
+});
+
+document.getElementById("sendEnquiryBtn").addEventListener("click", function(e){
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var service = document.getElementById("fService").value;
+  var phone = document.getElementById("fPhone").value.trim();
+
+  if(!name || !service || !selectedTime){
+    showToast("Please fill your name, service and timing");
+    return;
+  }
+
+  var msg = "Hi Mandeep! I'd like to enquire about a booking.\n\n";
+  msg += "Name: " + name + "\n";
+  msg += "Service: " + service + "\n";
+  msg += "Needed: " + selectedTime + "\n";
+  if(phone) msg += "My number: " + phone + "\n";
+
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  showToast("Opening WhatsApp with your details...");
+  setTimeout(function(){ window.open(url, "_blank"); }, 500);
+});
+
+function showToast(text){
+  var toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+}
+</script>
+
+</body>
+</html>
